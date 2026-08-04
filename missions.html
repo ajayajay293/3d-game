@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Misi Pulau Tropis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        * { font-family: 'Poppins', sans-serif; }
+        body { background: #020617; color: white; }
+        .glass-card {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8 min-h-screen flex flex-col justify-between">
+    
+    <!-- Header Navigation -->
+    <div class="flex items-center justify-between mb-6">
+        <a href="index.html" class="glass-card px-4 py-2 rounded-full flex items-center space-x-2 text-sky-400 hover:text-sky-300">
+            <i data-lucide="arrow-left" class="w-5 h-5"></i>
+            <span class="font-semibold">Kembali</span>
+        </a>
+        <div class="text-xs text-slate-400">Sync Otomatis (5s)</div>
+    </div>
+
+    <!-- Title -->
+    <div class="text-center mb-8">
+        <h1 class="text-3xl md:text-4xl font-extrabold bg-gradient-to-r from-emerald-200 to-teal-400 bg-clip-text text-transparent">MISI & PENCAPAIAN</h1>
+        <p class="text-slate-400 text-sm mt-1">Selesaikan tantangan untuk mendapatkan koin & XP ekstra</p>
+    </div>
+
+    <!-- Mission List Container -->
+    <div id="missions-container" class="max-w-3xl mx-auto w-full space-y-4 mb-auto">
+        <div class="text-center py-10 text-slate-500">Memuat Misi...</div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        const playerId = localStorage.getItem('tropical_player_id');
+
+        async function loadMissions() {
+            try {
+                const res = await fetch(`/api/missions?id=${playerId}`);
+                if (!res.ok) return;
+                const missions = await res.json();
+                
+                const container = document.getElementById('missions-container');
+                container.innerHTML = '';
+
+                missions.forEach(m => {
+                    const percentage = Math.min(100, Math.floor((m.progress / m.max) * 100));
+                    const isComplete = m.progress >= m.max;
+
+                    const card = document.createElement('div');
+                    card.className = "glass-card p-5 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-4";
+                    card.innerHTML = `
+                        <div class="w-full md:w-2/3 space-y-2">
+                            <div class="flex items-center space-x-3">
+                                <span class="px-2.5 py-1 text-xs font-bold rounded-lg ${isComplete ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' : 'bg-sky-500/20 text-sky-400 border border-sky-500/30'}">
+                                    ${isComplete ? 'SELESAI' : 'AKTIF'}
+                                </span>
+                                <h3 class="font-bold text-lg">${m.name}</h3>
+                            </div>
+                            <p class="text-xs text-slate-400">${m.description}</p>
+                            <div class="w-full bg-slate-800 rounded-full h-2.5 overflow-hidden">
+                                <div class="bg-gradient-to-r from-sky-400 to-emerald-400 h-2.5 rounded-full" style="width: ${percentage}%"></div>
+                            </div>
+                            <div class="text-xs text-slate-400 text-right">${m.progress}/${m.max} (${percentage}%)</div>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="text-right">
+                                <div class="text-xs text-slate-400">Hadiah</div>
+                                <div class="font-bold text-yellow-400 flex items-center gap-1"><i data-lucide="coins" class="w-4 h-4"></i> ${m.reward}</div>
+                            </div>
+                            <button onclick="claimReward(${m.id}, ${m.reward}, ${isComplete})" class="px-4 py-2 rounded-xl text-sm font-semibold transition ${isComplete ? 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-lg shadow-emerald-500/20' : 'bg-slate-800 text-slate-500 cursor-not-allowed'}" ${!isComplete ? 'disabled' : ''}>
+                                Klaim
+                            </button>
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+                lucide.createIcons();
+            } catch(e){}
+        }
+
+        function claimReward(id, reward, isComplete) {
+            if(!isComplete) return;
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+            alert(`Selamat! Anda telah mengklaim ${reward} Koin!`);
+        }
+
+        setInterval(loadMissions, 5000);
+        loadMissions();
+    </script>
+</body>
+</html>
+

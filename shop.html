@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toko Pulau Tropis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        * { font-family: 'Poppins', sans-serif; }
+        body { background: #020617; color: white; }
+        .glass-card {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .ripple {
+            position: relative; overflow: hidden;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8 min-h-screen flex flex-col justify-between">
+    
+    <!-- Top Bar -->
+    <div class="flex items-center justify-between mb-6">
+        <a href="index.html" class="glass-card px-4 py-2 rounded-full flex items-center space-x-2 text-sky-400 hover:text-sky-300">
+            <i data-lucide="arrow-left" class="w-5 h-5"></i>
+            <span class="font-semibold">Kembali</span>
+        </a>
+        <div class="glass-card px-5 py-2 rounded-full flex items-center space-x-2 border-amber-500/30">
+            <i data-lucide="coins" class="text-yellow-400 w-5 h-5"></i>
+            <span id="shop-coins" class="font-bold text-yellow-300">...</span>
+        </div>
+    </div>
+
+    <!-- Title -->
+    <div class="text-center mb-8">
+        <h1 class="text-3xl md:text-4xl font-extrabold bg-gradient-to-r from-amber-200 to-yellow-500 bg-clip-text text-transparent">TOKO SURVIVAL</h1>
+        <p class="text-slate-400 text-sm mt-1">Beli perlengkapan penting untuk bertahan hidup di pulau</p>
+    </div>
+
+    <!-- Items Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto w-full mb-auto">
+        
+        <!-- Item 1 -->
+        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between hover:border-amber-500/50 transition">
+            <div class="flex items-start space-x-4">
+                <div class="p-3 bg-amber-900/40 border border-amber-500/30 rounded-xl text-amber-400">
+                    <i data-lucide="tree-pine" class="w-8 h-8"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg">Kayu Api</h3>
+                    <p class="text-xs text-slate-400">Resource dasar untuk membuat api unggun hangat.</p>
+                </div>
+            </div>
+            <div class="flex items-center justify-between mt-6">
+                <span class="font-bold text-yellow-400 flex items-center gap-1"><i data-lucide="coins" class="w-4 h-4"></i> 10</span>
+                <button onclick="buyItem('kayu', 10)" class="ripple glass-card bg-amber-500/20 hover:bg-amber-500/40 text-amber-200 font-semibold px-4 py-2 rounded-xl text-sm transition">Beli</button>
+            </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between hover:border-emerald-500/50 transition">
+            <div class="flex items-start space-x-4">
+                <div class="p-3 bg-emerald-900/40 border border-emerald-500/30 rounded-xl text-emerald-400">
+                    <i data-lucide="nut" class="w-8 h-8"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg">Kelapa Segar</h3>
+                    <p class="text-xs text-slate-400">Makanan & minuman bernutrisi untuk stamina.</p>
+                </div>
+            </div>
+            <div class="flex items-center justify-between mt-6">
+                <span class="font-bold text-yellow-400 flex items-center gap-1"><i data-lucide="coins" class="w-4 h-4"></i> 15</span>
+                <button onclick="buyItem('kelapa', 15)" class="ripple glass-card bg-emerald-500/20 hover:bg-emerald-500/40 text-emerald-200 font-semibold px-4 py-2 rounded-xl text-sm transition">Beli</button>
+            </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between hover:border-orange-500/50 transition">
+            <div class="flex items-start space-x-4">
+                <div class="p-3 bg-orange-900/40 border border-orange-500/30 rounded-xl text-orange-400">
+                    <i data-lucide="flame" class="w-8 h-8"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg">Upgrade Api Unggun</h3>
+                    <p class="text-xs text-slate-400">Membuat penerangan api unggun lebih terang dan luas.</p>
+                </div>
+            </div>
+            <div class="flex items-center justify-between mt-6">
+                <span class="font-bold text-yellow-400 flex items-center gap-1"><i data-lucide="coins" class="w-4 h-4"></i> 50</span>
+                <button onclick="buyUpgrade('api', 50)" class="ripple glass-card bg-orange-500/20 hover:bg-orange-500/40 text-orange-200 font-semibold px-4 py-2 rounded-xl text-sm transition">Beli</button>
+            </div>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between hover:border-indigo-500/50 transition">
+            <div class="flex items-start space-x-4">
+                <div class="p-3 bg-indigo-900/40 border border-indigo-500/30 rounded-xl text-indigo-400">
+                    <i data-lucide="tent" class="w-8 h-8"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg">Tenda Nyaman</h3>
+                    <p class="text-xs text-slate-400">Restorasi kesehatan penuh saat tidur malam.</p>
+                </div>
+            </div>
+            <div class="flex items-center justify-between mt-6">
+                <span class="font-bold text-yellow-400 flex items-center gap-1"><i data-lucide="coins" class="w-4 h-4"></i> 75</span>
+                <button onclick="buyUpgrade('tenda', 75)" class="ripple glass-card bg-indigo-500/20 hover:bg-indigo-500/40 text-indigo-200 font-semibold px-4 py-2 rounded-xl text-sm transition">Beli</button>
+            </div>
+        </div>
+
+        <!-- Item 5 -->
+        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between hover:border-sky-500/50 transition">
+            <div class="flex items-start space-x-4">
+                <div class="p-3 bg-sky-900/40 border border-sky-500/30 rounded-xl text-sky-400">
+                    <i data-lucide="map" class="w-8 h-8"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg">Peta Pulau</h3>
+                    <p class="text-xs text-slate-400">Membuka fitur Minimap di HUD game.</p>
+                </div>
+            </div>
+            <div class="flex items-center justify-between mt-6">
+                <span class="font-bold text-yellow-400 flex items-center gap-1"><i data-lucide="coins" class="w-4 h-4"></i> 30</span>
+                <button onclick="buyUpgrade('peta', 30)" class="ripple glass-card bg-sky-500/20 hover:bg-sky-500/40 text-sky-200 font-semibold px-4 py-2 rounded-xl text-sm transition">Beli</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 glass-card px-6 py-3 rounded-xl border-emerald-500/40 hidden flex items-center space-x-2 text-sm font-semibold text-emerald-300">
+        <i data-lucide="check-circle" class="w-5 h-5"></i>
+        <span id="toast-msg">Transaksi Berhasil</span>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        const playerId = localStorage.getItem('tropical_player_id');
+
+        async function updateCoins() {
+            try {
+                const res = await fetch(`/api/load?id=${playerId}`);
+                if(res.ok) {
+                    const data = await res.json();
+                    document.getElementById('shop-coins').innerText = data.coins || 0;
+                }
+            } catch(e){}
+        }
+
+        setInterval(updateCoins, 2000);
+        updateCoins();
+
+        function showToast(msg, isError = false) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').innerText = msg;
+            toast.className = `fixed bottom-6 right-6 glass-card px-6 py-3 rounded-xl border flex items-center space-x-2 text-sm font-semibold ${isError ? 'border-red-500/40 text-red-300' : 'border-emerald-500/40 text-emerald-300'}`;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 3000);
+        }
+
+        async function buyItem(item, price) {
+            try {
+                const spend = await fetch('/api/spend', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ id: playerId, amount: price })
+                });
+                
+                if(!spend.ok) {
+                    const err = await spend.json();
+                    showToast(err.error || 'Gagal membeli', true);
+                    return;
+                }
+
+                await fetch('/api/collect', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ id: playerId, item: item })
+                });
+
+                showToast(`Berhasil membeli ${item}!`);
+                updateCoins();
+            } catch(e) {
+                showToast('Gagal menghubungi server', true);
+            }
+        }
+
+        async function buyUpgrade(type, price) {
+            buyItem(type, price);
+        }
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengaturan Game</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        * { font-family: 'Poppins', sans-serif; }
+        body { background: #020617; color: white; }
+        .glass-card {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8 min-h-screen flex flex-col justify-between">
+    
+    <!-- Top Bar -->
+    <div class="flex items-center justify-between mb-6">
+        <a href="index.html" class="glass-card px-4 py-2 rounded-full flex items-center space-x-2 text-sky-400 hover:text-sky-300">
+            <i data-lucide="arrow-left" class="w-5 h-5"></i>
+            <span class="font-semibold">Kembali</span>
+        </a>
+    </div>
+
+    <div class="text-center mb-8">
+        <h1 class="text-3xl md:text-4xl font-extrabold bg-gradient-to-r from-slate-200 to-slate-400 bg-clip-text text-transparent">PENGATURAN GAME</h1>
+        <p class="text-slate-400 text-sm mt-1">Sesuaikan performa audio, kontrol, dan visual game</p>
+    </div>
+
+    <!-- Settings Sections -->
+    <div class="max-w-3xl mx-auto w-full space-y-6 mb-auto">
+        
+        <!-- Audio Section -->
+        <div class="glass-card p-6 rounded-2xl space-y-4">
+            <h3 class="font-bold text-lg text-sky-400 flex items-center gap-2"><i data-lucide="volume-2" class="w-5 h-5"></i> Pengaturan Audio</h3>
+            <div class="space-y-3 text-sm">
+                <div class="flex justify-between items-center">
+                    <span>Master Volume</span>
+                    <input type="range" class="accent-sky-400" min="0" max="100" value="80">
+                </div>
+                <div class="flex justify-between items-center">
+                    <span>Musik Ambience</span>
+                    <input type="range" class="accent-sky-400" min="0" max="100" value="60">
+                </div>
+                <div class="flex justify-between items-center">
+                    <span>Efek Suara (SFX)</span>
+                    <input type="range" class="accent-sky-400" min="0" max="100" value="90">
+                </div>
+            </div>
+        </div>
+
+        <!-- Camera Section -->
+        <div class="glass-card p-6 rounded-2xl space-y-4">
+            <h3 class="font-bold text-lg text-emerald-400 flex items-center gap-2"><i data-lucide="camera" class="w-5 h-5"></i> Kamera & Sensitivitas</h3>
+            <div class="space-y-3 text-sm">
+                <div class="flex justify-between items-center">
+                    <span>Sensitivitas Mouse</span>
+                    <input type="range" class="accent-emerald-400" min="1" max="10" value="5">
+                </div>
+                <div class="flex justify-between items-center">
+                    <span>Invert Sumbu Y</span>
+                    <input type="checkbox" class="w-4 h-4 accent-emerald-400">
+                </div>
+                <div class="flex justify-between items-center">
+                    <span>Field of View (FOV)</span>
+                    <input type="range" class="accent-emerald-400" min="60" max="110" value="75">
+                </div>
+            </div>
+        </div>
+
+        <!-- Graphics Section -->
+        <div class="glass-card p-6 rounded-2xl space-y-4">
+            <h3 class="font-bold text-lg text-purple-400 flex items-center gap-2"><i data-lucide="monitor" class="w-5 h-5"></i> Kualitas Grafis</h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                <button class="py-2 rounded-xl bg-slate-800 text-slate-300 font-semibold border border-slate-700">Low</button>
+                <button class="py-2 rounded-xl bg-slate-800 text-slate-300 font-semibold border border-slate-700">Medium</button>
+                <button class="py-2 rounded-xl bg-purple-600 text-white font-semibold border border-purple-400 shadow-lg shadow-purple-500/20">High</button>
+                <button class="py-2 rounded-xl bg-slate-800 text-slate-300 font-semibold border border-slate-700">Ultra</button>
+            </div>
+        </div>
+
+        <!-- Account Section -->
+        <div class="glass-card p-6 rounded-2xl flex items-center justify-between">
+            <div>
+                <h3 class="font-bold text-lg text-amber-400">ID Sesi Pemain</h3>
+                <p class="text-xs text-slate-400" id="settings-player-id">...</p>
+            </div>
+            <button onclick="copyID()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 rounded-xl text-xs font-semibold">Salin ID</button>
+        </div>
+
+    </div>
+
+    <script>
+        lucide.createIcons();
+        const playerId = localStorage.getItem('tropical_player_id');
+        document.getElementById('settings-player-id').innerText = playerId || 'Belum Terhubung';
+
+        function copyID() {
+            navigator.clipboard.writeText(playerId);
+            alert('ID Pemain tersalin ke clipboard!');
+        }
+    </script>
+</body>
+</html>
+

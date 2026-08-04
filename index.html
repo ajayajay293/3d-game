@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Pulau Tropis 3D - Menu Utama</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        * { font-family: 'Poppins', sans-serif; -webkit-tap-highlight-color: transparent; }
+        body { background: #020617; overflow: hidden; color: white; }
+        
+        .glass-card {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+        
+        .btn-menu {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .btn-menu:hover {
+            transform: translateY(-2px) scale(1.02);
+            background: rgba(14, 165, 233, 0.25);
+            border-color: rgba(56, 189, 248, 0.5);
+            box-shadow: 0 10px 25px -5px rgba(56, 189, 248, 0.4);
+        }
+
+        #bg-canvas {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0;
+        }
+
+        .fade-transition {
+            transition: opacity 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center h-screen w-screen relative select-none">
+
+    <!-- Ambient Waves Canvas Background -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Overlay UI -->
+    <div id="app" class="relative z-10 w-full h-full flex flex-col justify-between p-6 md:p-10 fade-transition opacity-100">
+        
+        <!-- Header Top Bar -->
+        <div class="flex justify-between items-center w-full">
+            <div class="flex items-center space-x-3 glass-card px-4 py-2 rounded-full">
+                <i data-lucide="palmtree" class="text-amber-400 w-6 h-6"></i>
+                <span class="font-bold tracking-wider text-sm md:text-base bg-gradient-to-r from-amber-200 to-amber-500 bg-clip-text text-transparent">PULAU TROPIS 3D</span>
+            </div>
+
+            <!-- Coin Display -->
+            <div class="glass-card px-5 py-2 rounded-full flex items-center space-x-2 border-amber-500/30">
+                <i data-lucide="coins" class="text-yellow-400 w-5 h-5 animate-pulse"></i>
+                <span id="coin-counter" class="font-bold text-yellow-300">...</span>
+            </div>
+        </div>
+
+        <!-- Main Content Center -->
+        <div class="flex flex-col items-center justify-center my-auto">
+            <h1 class="text-4xl md:text-6xl font-extrabold tracking-widest text-center mb-2 drop-shadow-lg bg-gradient-to-b from-white via-sky-100 to-sky-400 bg-clip-text text-transparent">
+                PETUALANGAN TROPIS
+            </h1>
+            <p class="text-sky-200/80 text-xs md:text-sm mb-8 tracking-widest uppercase">Eksplorasi & Survival Realistis</p>
+
+            <!-- Menu Navigation -->
+            <div class="w-full max-w-xs md:max-w-md space-y-3">
+                <button onclick="navigate('game.html')" class="btn-menu w-full py-3.5 px-6 rounded-2xl flex items-center justify-between group">
+                    <span class="font-semibold tracking-wide text-sky-100">PLAY GAME</span>
+                    <i data-lucide="play" class="w-5 h-5 text-sky-400 group-hover:translate-x-1 transition-transform"></i>
+                </button>
+                <button onclick="navigate('shop.html')" class="btn-menu w-full py-3.5 px-6 rounded-2xl flex items-center justify-between group">
+                    <span class="font-semibold tracking-wide text-sky-100">TOKO / SHOP</span>
+                    <i data-lucide="shopping-bag" class="w-5 h-5 text-amber-400 group-hover:translate-x-1 transition-transform"></i>
+                </button>
+                <button onclick="navigate('missions.html')" class="btn-menu w-full py-3.5 px-6 rounded-2xl flex items-center justify-between group">
+                    <span class="font-semibold tracking-wide text-sky-100">MISI & TUGAS</span>
+                    <i data-lucide="compass" class="w-5 h-5 text-emerald-400 group-hover:translate-x-1 transition-transform"></i>
+                </button>
+                <button onclick="navigate('inventory.html')" class="btn-menu w-full py-3.5 px-6 rounded-2xl flex items-center justify-between group">
+                    <span class="font-semibold tracking-wide text-sky-100">INVENTORY</span>
+                    <i data-lucide="box" class="w-5 h-5 text-purple-400 group-hover:translate-x-1 transition-transform"></i>
+                </button>
+                <button onclick="navigate('settings.html')" class="btn-menu w-full py-3.5 px-6 rounded-2xl flex items-center justify-between group">
+                    <span class="font-semibold tracking-wide text-sky-100">PENGATURAN</span>
+                    <i data-lucide="settings" class="w-5 h-5 text-slate-400 group-hover:translate-x-1 transition-transform"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="flex justify-between items-center text-xs text-slate-400/80">
+            <span id="player-id-display">ID: Loading...</span>
+            <span>v1.0.0 • Three.js HD Engine</span>
+        </div>
+    </div>
+
+    <!-- Loading Screen Overlay -->
+    <div id="loading-screen" class="fixed inset-0 z-50 bg-slate-950 flex flex-col items-center justify-center p-6 transition-opacity duration-500">
+        <i data-lucide="loader" class="w-12 h-12 text-sky-400 animate-spin mb-4"></i>
+        <h2 class="text-xl font-bold tracking-wider mb-2">Memuat Pulau Tropis...</h2>
+        <div class="w-64 h-2 bg-slate-800 rounded-full overflow-hidden">
+            <div id="progress-bar" class="w-0 h-full bg-gradient-to-r from-sky-400 to-emerald-400 transition-all duration-300"></div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        // Canvas Particle Background
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        for (let i = 0; i < 60; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                radius: Math.random() * 2 + 1,
+                vx: (Math.random() - 0.5) * 0.5,
+                vy: -Math.random() * 0.8 - 0.2,
+                alpha: Math.random() * 0.5 + 0.2
+            });
+        }
+
+        function animateCanvas() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Draw Gradient background
+            let grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+            grad.addColorStop(0, '#020617');
+            grad.addColorStop(0.5, '#0f172a');
+            grad.addColorStop(1, '#0284c7');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Draw floating particles
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+            particles.forEach(p => {
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(186, 230, 253, ${p.alpha})`;
+                ctx.fill();
+
+                p.x += p.vx;
+                p.y += p.vy;
+
+                if (p.y < 0) {
+                    p.y = canvas.height;
+                    p.x = Math.random() * canvas.width;
+                }
+            });
+
+            requestAnimationFrame(animateCanvas);
+        }
+        animateCanvas();
+
+        // Navigation Logic
+        function navigate(url) {
+            document.getElementById('app').classList.add('opacity-0');
+            setTimeout(() => {
+                window.location.href = url;
+            }, 500);
+        }
+
+        // Auto Request Fullscreen & Init Player Session
+        async function initGameSession() {
+            let playerId = localStorage.getItem('tropical_player_id');
+            const progress = document.getElementById('progress-bar');
+            
+            progress.style.width = '40%';
+            
+            if (!playerId) {
+                try {
+                    const res = await fetch('/api/start', { method: 'POST' });
+                    const data = await res.json();
+                    playerId = data.id;
+                    localStorage.setItem('tropical_player_id', playerId);
+                } catch(e) {
+                    playerId = 'player_offline_' + Math.floor(Math.random()*10000);
+                    localStorage.setItem('tropical_player_id', playerId);
+                }
+            }
+
+            progress.style.width = '80%';
+            document.getElementById('player-id-display').innerText = 'ID: ' + playerId;
+
+            // Load Player Coin Data
+            try {
+                const res = await fetch(`/api/load?id=${playerId}`);
+                if (res.ok) {
+                    const data = await res.json();
+                    document.getElementById('coin-counter').innerText = data.coins || 0;
+                } else {
+                    document.getElementById('coin-counter').innerText = 100;
+                }
+            } catch(e) {
+                document.getElementById('coin-counter').innerText = 100;
+            }
+
+            progress.style.width = '100%';
+            setTimeout(() => {
+                const ls = document.getElementById('loading-screen');
+                ls.classList.add('opacity-0');
+                setTimeout(() => ls.remove(), 500);
+            }, 300);
+        }
+
+        window.addEventListener('load', () => {
+            initGameSession();
+            document.addEventListener('click', () => {
+                if (!document.fullscreenElement && window.innerWidth < 768) {
+                    document.documentElement.requestFullscreen().catch(() => {});
+                }
+            }, { once: true });
+        });
+    </script>
+</body>
+</html>
+
